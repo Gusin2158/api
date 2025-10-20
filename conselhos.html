@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conselhos Aleatórios</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #d0e7ff, #f0f4f8);
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.1);
+            animation: fadeDown 1s ease forwards;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        #conselho-display {
+            font-size: 18px;
+            font-style: italic;
+            color: #333;
+            margin-top: 30px;
+            min-height: 80px;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4a90e2, #50e3c2);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInConselho {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Está pensativo? Precisa de um conselho?</h1>
+
+    <div class="card">
+        <p id="conselho-display">Clique no botão para receber seu primeiro conselho!</p>
+
+        <div class="buttons">
+            <button id="conselho-btn">Novo Conselho</button>
+            <a href="index.html"><button>Voltar</button></a>
+        </div>
+    </div>
+
+    <script>
+        const conselhos = [
+            "Acredite no seu potencial. Você é mais capaz do que pensa.",
+            "Pequenos passos constantes levam a grandes resultados.",
+            "Não tenha medo de pedir ajuda quando precisar.",
+            "Lembre-se de respirar fundo e dar um passo de cada vez.",
+            "Celebre suas pequenas vitórias, elas são importantes.",
+            "Aprenda com seus erros, eles são seus melhores professores.",
+            "O seu bem-estar é prioridade. Tire um tempo para si.",
+            "Cultive a gratidão pelas coisas boas da sua vida.",
+            "Mude o que puder e aceite o que não puder.",
+            "Seja gentil consigo mesmo hoje.",
+            "A paciência é uma virtude, especialmente nos momentos difíceis.",
+            "A melhor maneira de começar é parar de falar e começar a fazer.",
+            "Não deixe para amanhã o que você pode adiar para depois de amanhã. (Brincadeira! Faça agora!)",
+            "Foque no presente. O passado já foi e o futuro ainda não chegou.",
+            "Converse com alguém de confiança sobre o que está sentindo."
+        ];
+
+        const botao = document.getElementById('conselho-btn');
+        const display = document.getElementById('conselho-display');
+
+        function obterConselhoAleatorio() {
+            const indice = Math.floor(Math.random() * conselhos.length);
+            return conselhos[indice];
+        }
+
+        botao.addEventListener('click', () => {
+            display.style.opacity = 0; // fade out
+            setTimeout(() => {
+                display.textContent = obterConselhoAleatorio();
+                display.style.animation = 'fadeInConselho 0.5s ease forwards';
+            }, 200);
+        });
+
+    </script>
+</body>
+</html>

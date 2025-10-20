@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade APIs - Clima</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            background: #e5e9f0;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 50px;
+        }
+
+        /* Container dos cards lado a lado */
+        .cards-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .api-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 300px;
+        }
+
+        .api-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .api-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .api-card img:hover {
+            transform: scale(1.05);
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .cards-container {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .api-card {
+                width: 80%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Escolha a sua API!</h1>
+
+    <div class="cards-container">
+        <div class="api-card">
+            <img src="./calor-1.jpg" alt="Previsão do Tempo">
+            <a href="./previsao.html"><button>API de Previsão do Tempo</button></a>
+        </div>
+
+        <div class="api-card">
+            <img src="./conselhos.png" alt="Conselhos Aleatórios">
+            <a href="./conselhos.html"><button>API de Conselhos Aleatórios</button></a>
+        </div>
+    </div>
+
+</body>
+</html>

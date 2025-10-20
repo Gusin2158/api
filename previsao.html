@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previsão do Tempo</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <h1>🌦️ Previsão do Tempo</h1>
+
+  <div class="busca">
+    <input type="text" id="cidade" placeholder="Digite o nome da cidade">
+    <button id="buscar">Buscar</button>
+  </div>
+
+  <div id="resultado"></div>
+
+  <script>
+    const botao = document.getElementById("buscar");
+    const campoCidade = document.getElementById("cidade");
+    const resultado = document.getElementById("resultado");
+
+    botao.addEventListener("click", buscarTempo);
+    document.addEventListener("keypress", e => { if (e.key === "Enter") buscarTempo(); });
+
+    function buscarTempo() {
+      const cidade = campoCidade.value.trim();
+      if (!cidade) {
+        resultado.innerHTML = "<p>Por favor, digite o nome de uma cidade.</p>";
+        return;
+      }
+
+      resultado.innerHTML = "<p>⏳ Carregando...</p>";
+
+      fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&language=pt&limit=1`)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.results || data.results.length === 0) {
+            resultado.innerHTML = "<p>Cidade não encontrada.</p>";
+            return;
+          }
+          const latitude = data.results[0].latitude;
+          const longitude = data.results[0].longitude;
+
+          return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto`);
+        })
+        .then(res => res ? res.json() : null)
+        .then(data => {
+          if (!data) return;
+
+          const current = data.current_weather;
+          const daily = data.daily;
+
+          resultado.innerHTML = `
+            <div id="card-clima">
+              <h2>Previsão para ${cidade}</h2>
+              <div class="clima-item">
+                <span>🌡️ Temperatura Atual</span>
+                <span>${current.temperature}°C</span>
+              </div>
+              <div class="clima-item">
+                <span>💧 Umidade</span>
+                <span>${current.relativehumidity_2m || '—'}%</span>
+              </div>
+              <div class="clima-item">
+                <span>💨 Vento</span>
+                <span>${current.windspeed} km/h</span>
+              </div>
+              <div class="clima-item">
+                <span>🌤️ Condição</span>
+                <span>${obterDescricaoClima(current.weathercode)}</span>
+              </div>
+              <div class="clima-item">
+                <span>🌡️ Máx / Mín</span>
+                <span>${daily.temperature_2m_max[0]}°C / ${daily.temperature_2m_min[0]}°C</span>
+              </div>
+            </div>
+          `;
+        })
+        .catch(err => {
+          resultado.innerHTML = "<p>❌ Erro ao consultar previsão.</p>";
+          console.error(err);
+        });
+    }
+
+    function obterDescricaoClima(code) {
+      const desc = {
+        0: "☀️ Céu Limpo",
+        1: "🌤️ Parcialmente Nublado",
+        2: "☁️ Nublado",
+        3: "🌥️ Muito Nublado",
+        45: "🌫️ Nevoeiro",
+        48: "🌫️ Nevoeiro com gelo",
+        51: "🌧️ Garoa Leve",
+        53: "🌧️ Garoa Moderada",
+        55: "🌧️ Garoa Forte",
+        61: "🌧️ Chuva Leve",
+        63: "🌧️ Chuva Moderada",
+        65: "⛈️ Chuva Forte",
+        71: "❄️ Neve Leve",
+        73: "❄️ Neve Moderada",
+        75: "❄️ Neve Forte",
+        80: "🌧️ Pancadas de Chuva",
+        81: "🌧️ Pancadas de Chuva",
+        82: "🌧️ Pancadas de Chuva Forte",
+        95: "⛈️ Tempestade",
+        96: "⛈️ Tempestade com granizo leve",
+        99: "⛈️ Tempestade com granizo forte"
+      };
+      return desc[code] || "🌡️ Desconhecido";
+    }
+  </script>
+</body>
+</html>
